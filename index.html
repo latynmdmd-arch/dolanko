@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8ee">
+<title>DOLANKO | تعلّم الإنجليزية</title>
+<style>
+:root{
+ --orange:#ff914d;--blue:#5598f5;--purple:#9876ed;
+ --green:#45c99a;--yellow:#ffd45e;--ink:#28334c;
+ --muted:#8290a5;--bg:#fff9f1;--white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+button{font-family:inherit;cursor:pointer}
+header{
+ background:white;padding:15px 6%;display:flex;align-items:center;
+ justify-content:space-between;box-shadow:0 3px 18px #2536530b;
+ position:sticky;top:0;z-index:5
+}
+.logo{font-size:27px;font-weight:1000;color:var(--blue);letter-spacing:1px}
+.logo span{color:var(--orange)}
+.statsbar{display:flex;gap:12px;align-items:center}
+.pill{background:#fff5e9;padding:9px 13px;border-radius:30px;font-weight:bold;font-size:14px}
+main{max-width:1100px;margin:auto;padding:27px 20px}
+.hero{
+ background:linear-gradient(120deg,#ffb56f,#ff8b69);
+ border-radius:27px;padding:28px;color:white;display:flex;
+ align-items:center;justify-content:space-between;gap:15px;
+ box-shadow:0 9px 22px #ff9a6230
+}
+.hero h1{font-size:clamp(25px,4vw,39px);margin:0 0 12px}
+.hero p{line-height:1.8;max-width:500px}
+.hero button{background:white;color:#ed7845;border:0;padding:13px 20px;border-radius:13px;font-weight:bold}
+.mascot{font-size:85px;background:#ffffff35;border-radius:28px;padding:12px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0}
+.stat{background:white;border-radius:18px;padding:17px;text-align:center;border:1px solid #f2e9dd}
+.stat strong{display:block;font-size:26px;margin-bottom:6px}
+.stat small{color:var(--muted)}
+h2{font-size:23px;margin:32px 0 17px}
+.section-note{color:var(--muted);margin-top:-10px;font-size:14px}
+.daily{
+ background:#fff1c9;border:1px solid #f6dfa0;padding:17px;
+ border-radius:19px;display:flex;align-items:center;gap:14px;margin-top:22px
+}
+.daily-icon{font-size:34px}
+.daily p{margin:5px 0;color:#806b42;font-size:14px;line-height:1.6}
+.daily button{margin-right:auto;background:#e9a52f;color:white;border:0;border-radius:11px;padding:11px 15px;font-weight:bold}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.lesson{
+ background:white;border:1px solid #eee5d9;border-radius:20px;padding:18px;
+ box-shadow:0 5px 15px #24344b08
+}
+.lesson-top{display:flex;align-items:center;justify-content:space-between}
+.lesson-icon{font-size:34px}
+.label{font-size:12px;font-weight:bold;color:var(--blue)}
+.lesson h3{margin:12px 0 7px}
+.lesson p{color:var(--muted);font-size:14px;line-height:1.7;min-height:43px}
+.progress{height:9px;background:#edf0f5;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress span{display:block;height:100%;background:var(--green);width:0%;border-radius:20px}
+.lesson button{width:100%;padding:12px;border:0;border-radius:12px;background:#edf4ff;color:#397bd5;font-weight:bold}
+.lesson button.done{background:#e2f8ef;color:#229c72}
+.achievement{
+ display:flex;gap:13px;align-items:center;background:white;
+ border-radius:18px;padding:16px;border:1px solid #eee5d9
+}
+.achievement-icon{font-size:36px}
+.achievement p{margin:5px 0;color:var(--muted);font-size:13px}
+.panel{display:none;position:fixed;inset:0;background:#17243a99;z-index:10;padding:15px;overflow:auto}
+.panel.show{display:flex;align-items:center;justify-content:center}
+.modal{background:white;width:min(550px,100%);padding:24px;border-radius:23px;max-height:92vh;overflow:auto}
+.modal h2{margin-top:0}
+.word{display:flex;justify-content:space-between;gap:10px;padding:13px;border-bottom:1px solid #eee}
+.eng{direction:ltr;text-align:left;font-weight:bold}
+.action{border:0;background:var(--blue);color:white;border-radius:12px;padding:13px 18px;font-weight:bold;margin-top:15px}
+.close{float:left;background:#f0f2f5;border:0;border-radius:10px;padding:9px}
+.option{display:block;width:100%;text-align:right;border:1px solid #e3e8ef;background:#f8fafc;padding:13px;border-radius:12px;margin:9px 0;color:var(--ink)}
+.option:disabled{opacity:.75}
+#feedback{font-weight:bold;margin-top:12px}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+@media(max-width:550px){
+ header{padding:13px;flex-wrap:wrap;gap:10px}
+ .statsbar{width:100%;justify-content:space-between}
+ main{padding:20px 13px}
+ .hero{padding:21px}
+ .mascot{font-size:55px}
+ .summary{gap:7px}
+ .stat{padding:13px 5px}
+ .stat strong{font-size:21px}
+ .daily{flex-wrap:wrap}
+ .daily button{margin-right:0}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">DOLAN<span>KO</span> ✦</div>
+ <div class="statsbar">
+  <div class="pill">🔥 <span id="streak">1</span></div>
+  <div class="pill">⭐ <span id="xp">0</span> XP</div>
+  <div class="pill">🏅 A1</div>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div>
+  <div style="font-weight:bold">مرحباً بك في DOLANKO ✨</div>
+  <h1>الإنجليزية تبدأ بخطوة!</h1>
+  <p>كل درس تتعلمه يقربك من هدفك. ابدأ اليوم، وتقدم خطوة بخطوة!</p>
+  <button onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">ابدأ رحلتك 🚀</button>
+ </div>
+ <div class="mascot">🦊</div>
+</section>
+
+<div class="summary">
+ <div class="stat"><strong style="color:var(--orange)" id="doneCount">0/3</strong><small>الدروس المكتملة</small></div>
+ <div class="stat"><strong style="color:var(--purple)" id="level">1</strong><small>مستوى اللاعب</small></div>
+ <div class="stat"><strong style="color:var(--green)" id="percent">0%</strong><small>تقدمك في هذه الوحدة</small></div>
+</div>
+
+<section class="daily">
+ <div class="daily-icon">🎯</div>
+ <div>
+  <b>تحدي اليوم</b>
+  <p>أكمل درساً واحداً لتحصل على 10 نقاط XP!</p>
+ </div>
+ <button onclick="openLesson('hello')">ابدأ التحدي</button>
+</section>
+
+<h2 id="journey">🗺️ رحلتك التعليمية</h2>
+<p class="section-note">المستوى A1 — الوحدة الأولى: البداية</p>
+
+<div class="path">
+ <div class="lesson">
+  <div class="lesson-top"><span class="lesson-icon">👋</span><span class="label">WORDS · 01</span></div>
+  <h3>التحيات والتعارف</h3>
+  <p>تعلم كيف تلقي التحية وتعرّف بنفسك.</p>
+  <div class="progress"><span id="phello"></span></div>
+  <button id="bhello" onclick="openLesson('hello')">ابدأ الدرس ←</button>
+ </div>
+ <div class="lesson">
+  <div class="lesson-top"><span class="lesson-icon">🧩</span><span class="label">GRAMMAR · 02</span></div>
+  <h3>Verb to be</h3>
+  <p>تعلم استخدام am و is و are في الجمل.</p>
+  <div class="progress"><span id="pgrammar"></span></div>
+  <button id="bgrammar" onclick="openLesson('grammar')">ابدأ الدرس ←</button>
+ </div>
+ <div class="lesson">
+  <div class="lesson-top"><span class="lesson-icon">👨‍👩‍👧</span><span class="label">WORDS · 03</span></div>
+  <h3>العائلة</h3>
+  <p>تعلم أسماء أفراد العائلة ووصفهم.</p>
+  <div class="progress"><span id="pfamily"></span></div>
+  <button id="bfamily" onclick="openLesson('family')">ابدأ الدرس ←</button>
+ </div>
+</div>
+
+<h2>🏆 إنجازاتك</h2>
+<div class="achievement">
+ <div class="achievement-icon">🌟</div>
+ <div><b>أول خطوة</b><p>أكمل أول درس في رحلتك التعليمية.</p></div>
+ <span id="firstBadge" style="margin-right:auto">🔒</span>
+</div>
+
+<h2>🧠 اختبر نفسك</h2>
+<div class="lesson">
+ <div class="lesson-top"><span class="lesson-icon">🎮</span><span class="label">اختبار سريع</span></div>
+ <h3>تحدي الوحدة الأولى</h3>
+ <p>خمسة أسئلة لمعرفة ما تعلمته.</p>
+ <button onclick="startQuiz()">ابدأ الاختبار ←</button>
+</div>
+</main>
+
+<footer>
+ <div class="logo">DOLANKO ✦</div>
+ <p>تعلم كل يوم، وتقدم كل يوم ❤️</p>
+ <p>منصة تعليمية مجانية</p>
+</footer>
+
+<div class="panel" id="panel">
+ <div class="modal">
+  <button class="close" onclick="closePanel()">✕</button>
+  <div id="content"></div>
+ </div>
+</div>
+
+<script>
+const lessons={
+ hello:{
+ title:'👋 التحيات والتعارف',
+ intro:'ابدأ بأهم الكلمات التي تستخدمها عند مقابلة شخص جديد.',
+ words:[['Hello','مرحباً'],['Hi','أهلاً'],['Good morning','صباح الخير'],['Good evening','مساء الخير'],['Thank you','شكراً'],['Goodbye','إلى اللقاء']],
+ example:'Hello, my name is Ali.',
+ meaning:'مرحباً، اسمي علي.'
+ },
+ grammar:{
+ title:'🧩 Verb to be',
+ intro:'نستخدم am و is و are للتعبير عن حالة الشخص أو هويته.',
+ words:[['I am','أنا أكون'],['He is','هو يكون'],['She is','هي تكون'],['It is','إنه / إنها'],['You are','أنت تكون'],['We are','نحن نكون'],['They are','هم يكونون']],
+ example:'I am a student.',
+ meaning:'أنا طالب.'
+ },
+ family:{
+ title:'👨‍👩‍👧 العائلة',
+ intro:'تعرف على الكلمات الأساسية لوصف أفراد العائلة.',
+ words:[['Father','الأب'],['Mother','الأم'],['Brother','الأخ'],['Sister','الأخت'],['Parents','الوالدان'],['Family','العائلة']],
+ example:'This is my mother.',
+ meaning:'هذه أمي.'
+ }
+};
+let data=JSON.parse(localStorage.getItem('dolankoV2')||'{"done":[],"xp":0,"streak":1}');
+function save(){
+ localStorage.setItem('dolankoV2',JSON.stringify(data));
+ update();
+}
+function update(){
+ document.getElementById('xp').textContent=data.xp;
+ document.getElementById('streak').textContent=data.streak;
+ document.getElementById('doneCount').textContent=data.done.length+'/3';
+ document.getElementById('percent').textContent=Math.round(data.done.length/3*100)+'%';
+ document.getElementById('level').textContent=1+Math.floor(data.xp/50);
+ document.getElementById('firstBadge').textContent=data.done.length?'🌟':'🔒';
+ ['hello','grammar','family'].forEach(id=>{
+  const complete=data.done.includes(id);
+  document.getElementById('p'+id).style.width=complete?'100%':'0%';
+  const b=document.getElementById('b'+id);
+  b.textContent=complete?'✓ مكتمل':'ابدأ الدرس ←';
+  b.classList.toggle('done',complete);
+ });
+}
+function openLesson(id){
+ const l=lessons[id];
+ let html='<h2>'+l.title+'</h2><p>'+l.intro+'</p>';
+ l.words.forEach(w=>html+='<div class="word"><span class="eng">'+w[0]+'</span><span>'+w[1]+'</span></div>');
+ html+='<h3>💬 مثال</h3><p style="direction:ltr;text-align:left;font-weight:bold">'+l.example+'</p><p>'+l.meaning+'</p>';
+ html+='<button class="action" onclick="completeLesson(\''+id+'\')">أنهيت الدرس ✓</button>';
+ document.getElementById('content').innerHTML=html;
+ document.getElementById('panel').classList.add('show');
+}
+function completeLesson(id){
+ if(!data.done.includes(id)){data.done.push(id);data.xp+=10;}
+ save();closePanel();
+ alert('رائع! حصلت على نقاط XP جديدة 🎉');
+}
+function closePanel(){document.getElementById('panel').classList.remove('show')}
+const questions=[
+ {q:'ما معنى Hello؟',a:['مرحباً','وداعاً','شكراً'],c:0},
+ {q:'أكمل: I ___ happy.',a:['is','am','are'],c:1},
+ {q:'ما معنى Mother؟',a:['الأخت','الأب','الأم'],c:2},
+ {q:'ما التحية المناسبة للصباح؟',a:['Good morning','Good night','Goodbye'],c:0},
+ {q:'أكمل: She ___ a student.',a:['are','am','is'],c:2}
+];
+let qi=0,score=0,answered=false;
+function startQuiz(){qi=0;score=0;showQuestion();document.getElementById('panel').classList.add('show')}
+function showQuestion(){
+ answered=false;
+ let q=questions[qi];
+ let html='<span class="label">QUESTION '+(qi+1)+' / '+questions.length+'</span><h2>🎮 تحدي الإنجليزية</h2><h3>'+q.q+'</h3>';
+ q.a.forEach((a,i)=>html+='<button class="option" onclick="choose('+i+')">'+a+'</button>');
+ html+='<div id="feedback"></div><button id="next" class="action" style="display:none" onclick="nextQuestion()">التالي ←</button>';
+ document.getElementById('content').innerHTML=html;
+}
+function choose(i){
+ if(answered)return;answered=true;
+ let q=questions[qi];
+ const f=document.getElementById('feedback');
+ if(i===q.c){score+=5;f.textContent='إجابة صحيحة! ممتاز ⭐';f.style.color='#20a579'}
+ else{f.textContent='حاول مرة أخرى في السؤال القادم. الإجابة: '+q.a[q.c];f.style.color='#e17a54'}
+ document.querySelectorAll('.option').forEach(b=>b.disabled=true);
+ document.getElementById('next').style.display='inline-block';
+}
+function nextQuestion(){
+ qi++;
+ if(qi<questions.length){showQuestion();return}
+ data.xp+=score;save();
+ document.getElementById('content').innerHTML='<h2>🎉 انتهى التحدي!</h2><h1 style="color:#5598f5">'+score+' / 25</h1><p>حصلت على '+score+' نقطة XP. استمر في التعلم!</p><button class="action" onclick="closePanel()">رائع!</button>';
+}
+update();
+</script>
+</body>
+</html>
